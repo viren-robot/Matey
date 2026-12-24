@@ -9,9 +9,9 @@
   "plugins": [
     {
       "name": "matey",
-      "source": "./",
-      "description": "Starter plugin with a /matey command that summarizes the current git repository.",
-      "version": "0.1.0"
+      "source": "./plugins/matey",
+      "description": "Starter plugin with a /matey command that summarizes the current git repository by reading .git.",
+      "version": "0.2.0"
     },
     {
       "name": "motion3d",

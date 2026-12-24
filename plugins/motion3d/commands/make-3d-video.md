@@ -1,7 +1,7 @@
 ---
 description: Make a 3D video from a description: scenes, shaders, camera, lights, titles, voiceover, and an MP4 render
 argument-hint: <what the video should show and say>
-allowed-tools: Bash, Read, Write, Edit, Glob
+allowed-tools: Read, Grep, Glob, LS
 ---
 
 Make a 3D video for this request: $ARGUMENTS

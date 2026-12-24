@@ -4,7 +4,7 @@ Claude Code plugins, published from this repository as a marketplace.
 
 | Plugin | What it does |
 | --- | --- |
-| [`matey`](#matey-plugin) | `/matey` command: summarizes the current git repository. |
+| [`matey`](plugins/matey/README.md) | `/matey` command: summarizes the current git repository. |
 | [`motion3d`](plugins/motion3d/README.md) | Claude-only 3D video studio: Three.js scenes with shaders, UVs, lights, camera, layout and sculpting, plus titles, transitions, neural voiceover, and MP4 export. |
 
 ## Install
@@ -20,7 +20,7 @@ From inside Claude Code, add the marketplace once and then install either plugin
 To try a plugin from a local checkout without installing it:
 
 ```bash
-claude --plugin-dir /path/to/Matey                 # matey
+claude --plugin-dir /path/to/Matey/plugins/matey     # matey
 claude --plugin-dir /path/to/Matey/plugins/motion3d  # motion3d
 ```
 
@@ -34,7 +34,7 @@ claude --plugin-dir /path/to/Matey/plugins/motion3d  # motion3d
 
 The optional argument is passed to the command as a focus hint.
 
-Source: `commands/matey.md`, manifest in `.claude-plugin/plugin.json`.
+Source: `plugins/matey/commands/matey.md`, manifest in `plugins/matey/.claude-plugin/plugin.json`.
 
 ## motion3d plugin
 
@@ -51,7 +51,7 @@ node tools/make.mjs examples/trailer/spec.json
 | Path | Purpose |
 | --- | --- |
 | `.claude-plugin/marketplace.json` | Lists both plugins for `/plugin marketplace add`. |
-| `.claude-plugin/plugin.json`, `commands/` | The `matey` plugin at the repository root. |
+| `plugins/matey/` | The `matey` plugin. |
 | `plugins/motion3d/` | The `motion3d` plugin. |
 | `LICENSE` | MIT license, covering the whole repository. |
 
