@@ -1,0 +1,15 @@
+{
+  "preset": "draft-720p",
+  "output": "out/matey-intro.mp4",
+  "shots": [
+    { "scene": "scene.mjs", "duration": 10 }
+  ],
+  "transition": { "type": "dip", "duration": 0.5, "color": "#000000" },
+  "titles": [
+    { "template": "title-card", "start": 0.4, "duration": 3.4, "text": "Matey", "sub": "Video made entirely from code" }
+  ],
+  "voice": { "engine": "auto", "options": { "speed": 165 } },
+  "voiceover": [
+    { "start": 0.8, "text": "Matey builds 3D videos from code. Scenes, shaders, camera moves and voiceover, rendered to MP4." }
+  ]
+}
