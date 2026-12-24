@@ -15,7 +15,7 @@ Frames are rendered deterministically in headless Chromium and encoded with ffmp
 - Node.js 20 or later
 - ffmpeg on PATH
 - Chromium for Playwright. Either run `npx playwright install chromium`, or point `MOTION3D_CHROMIUM` at an existing binary.
-- Optional, for voice: `OPENAI_API_KEY`, `ELEVENLABS_API_KEY`, `piper`, `espeak-ng`, or macOS `say`. Your own audio files also work.
+- Voice, at least one of: `OPENAI_API_KEY`, `ELEVENLABS_API_KEY`, `piper` with `MOTION3D_PIPER_MODEL`, `espeak-ng` (Debian/Ubuntu: `apt-get install espeak-ng`), or macOS `say`. Your own audio files also work. Without any of these, voiceover cues fail with a clear message, and silent renders still work with `--no-audio`.
 
 ## Install
 

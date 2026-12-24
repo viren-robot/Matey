@@ -1,6 +1,6 @@
 {
   "name": "motion3d",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Claude-only 3D video studio: write Three.js scenes (shaders, UVs, lights, camera, layout, sculpting), cut them into a timeline with titles and dip transitions (Canva/Premiere style), add voiceover, and render an MP4 headlessly.",
   "keywords": ["video", "3d", "three.js", "shader", "voiceover", "render", "timeline"]
 }

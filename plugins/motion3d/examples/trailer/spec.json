@@ -12,7 +12,7 @@
     { "template": "lower-third", "start": 5.6, "duration": 2.6, "text": "Product turntable", "sub": "Glass, metal, and grid layout" },
     { "template": "end-card", "start": 7.6, "duration": 1.4, "text": "Made with Claude", "sub": "" }
   ],
-  "voice": { "engine": "openai", "voice": "alloy" },
+  "voice": { "engine": "auto", "options": { "speed": 165 } },
   "voiceover": [
     { "start": 0.6, "text": "Welcome to the trailer." },
     { "start": 5.8, "text": "Now a product turntable, lit from above." }

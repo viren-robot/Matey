@@ -125,3 +125,14 @@ export const engines = {
 export function listEngines() {
   return Object.keys(engines);
 }
+
+// Pick the best engine that is actually usable here: keyed cloud engines first,
+// then local ones. Used when a spec says engine "auto".
+export async function pickEngine() {
+  if (process.env.OPENAI_API_KEY) return 'openai';
+  if (process.env.ELEVENLABS_API_KEY) return 'elevenlabs';
+  if (process.env.MOTION3D_PIPER_MODEL && (await which('piper'))) return 'piper';
+  if (await which('espeak-ng')) return 'espeak';
+  if (await which('say')) return 'say';
+  throw new Error('no voice engine available: set OPENAI_API_KEY or ELEVENLABS_API_KEY, install espeak-ng, or use a "file" cue');
+}

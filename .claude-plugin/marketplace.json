@@ -17,7 +17,7 @@
       "name": "motion3d",
       "source": "./plugins/motion3d",
       "description": "Claude-only 3D video studio: Three.js scenes with shaders, UVs, lights, camera, layout and sculpting, plus titles, dip transitions, voiceover and MP4 render.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     }
   ]
 }

@@ -110,10 +110,11 @@ Each title fades in and out over 0.4 seconds. To add a template, edit the CSS in
 
 ## Voiceover (engines)
 
-Choose an engine per cue or set a default in `voice`:
+Choose an engine per cue or set a default in `voice`. `auto` (the default) picks the first usable engine in this order: `openai`, `elevenlabs`, `piper` (when `MOTION3D_PIPER_MODEL` is set), `espeak`, `say`.
 
 | Engine | Needs |
 | --- | --- |
+| `auto` | Whichever of the engines below is available. Prints the choice. |
 | `openai` | `OPENAI_API_KEY`. Optional `OPENAI_TTS_MODEL`. `voice` such as `alloy`. |
 | `elevenlabs` | `ELEVENLABS_API_KEY`. `voice` is a voice id. |
 | `piper` | `piper` on PATH and a `.onnx` model as `voice`. Local, offline. |
@@ -122,6 +123,10 @@ Choose an engine per cue or set a default in `voice`:
 | `file` | A cue with `"file"`: any WAV, MP3, or M4A you have. |
 
 Synthesized clips are cached in `.cache/vo`. If an engine has no key or binary, `make.mjs` stops with the reason. Fall back to `file` cues or to `espeak` rather than skipping the narration silently.
+
+## MP4 export
+
+`make.mjs` writes H.264 video (yuv420p, CRF 18 by default, `crf` in the spec to change it), AAC audio, and `+faststart` so the file plays while downloading. Output goes to `output` relative to the spec folder. Audio is mixed to the length of the video, and each clip starts at its cue time.
 
 ## Checks before you report done
 

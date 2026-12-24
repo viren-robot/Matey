@@ -13,7 +13,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { engines, listEngines } from './voices.mjs';
+import { engines, listEngines, pickEngine } from './voices.mjs';
 
 const PLUGIN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -96,6 +96,19 @@ function serve(req, res) {
 // ---- voiceover -------------------------------------------------------------
 // Each cue is { start, text, engine?, voice?, options? } or { start, file }.
 // Engines live in tools/voices.mjs. Synthesized clips are cached by engine+voice+text.
+let autoEngine;
+async function pickEngineCached() {
+  if (!autoEngine) {
+    try {
+      autoEngine = await pickEngine();
+    } catch (err) {
+      die(err.message);
+    }
+    console.error(`voice: using "${autoEngine}"`);
+  }
+  return autoEngine;
+}
+
 async function resolveVoiceover() {
   const cues = spec.voiceover ?? [];
   const clips = [];
@@ -106,7 +119,8 @@ async function resolveVoiceover() {
       continue;
     }
     if (!cue.text) die('voiceover cue needs "text" or "file"');
-    const engine = cue.engine ?? spec.voice?.engine ?? 'openai';
+    let engine = cue.engine ?? spec.voice?.engine ?? 'auto';
+    if (engine === 'auto') engine = await pickEngineCached();
     const voice = cue.voice ?? spec.voice?.voice;
     const options = { ...(spec.voice?.options ?? {}), ...(cue.options ?? {}) };
     if (!engines[engine]) die(`unknown voice engine "${engine}". Available: ${listEngines().join(', ')}`);
@@ -152,7 +166,11 @@ const ffArgs = [
 ];
 if (clips.length) ffArgs.push('-filter_complex', audioFilter.join(';'), '-map', '0:v', '-map', '[aout]', '-c:a', 'aac', '-b:a', '192k');
 else ffArgs.push('-map', '0:v');
-ffArgs.push('-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', String(spec.crf ?? 18), '-preset', 'medium', '-t', String(DURATION), OUT);
+// H.264 + AAC in MP4, moov atom at the front so it streams and previews everywhere.
+ffArgs.push(
+  '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', String(spec.crf ?? 18), '-preset', 'medium',
+  '-movflags', '+faststart', '-t', String(DURATION), OUT,
+);
 
 const ff = spawn('ffmpeg', ffArgs, { stdio: ['pipe', 'inherit', 'inherit'] });
 const ffDone = once(ff, 'close');
