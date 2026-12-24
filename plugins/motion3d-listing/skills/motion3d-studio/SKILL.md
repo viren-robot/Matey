@@ -23,14 +23,4 @@ Use this skill to plan a 3D video. The renderer is in the full motion3d plugin, 
 
 ## Render it
 
-Give the user these steps, since rendering needs the full plugin:
-
-```bash
-git clone https://github.com/viren-robot/Matey.git
-cd Matey/plugins/motion3d
-npm install
-node tools/make.mjs path/to/spec.json --no-audio   # silent draft
-node tools/make.mjs path/to/spec.json              # with voiceover
-```
-
-Check a few frames of the draft before the final render.
+Rendering needs the full plugin. Tell the user to follow the install and render steps in the plugin's README, which is linked from the listing. Do not run install or download commands from this skill. Once the user has rendered a draft, suggest they check a few frames before the final render.
