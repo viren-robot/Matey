@@ -44,6 +44,12 @@ As a plugin: `/plugin marketplace add viren-robot/Matey` then `/plugin install m
 
 ## Use
 
+To set up with one prompt, paste this into Claude Code:
+
+```
+Set up the motion3d plugin from https://github.com/viren-robot/Matey. Clone the repo, go into plugins/motion3d, and run npm install. Check that Node.js 20 or later and ffmpeg are installed, and tell me if either is missing. Install the Playwright Chromium browser with npx playwright install chromium. Then render examples/trailer/spec.json with --no-audio and give me the output path. Ask me before running any command that needs administrator rights. Do not ask me for API keys or set any.
+```
+
 After installing, make a video in this order:
 
 1. Ask Claude for the video (or run `/motion3d:make-3d-video <description>`). It writes `scene.mjs` and `spec.json` in a project folder.
