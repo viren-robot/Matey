@@ -1,31 +1,30 @@
 # Matey
 
-A Claude Code plugin, published from this repository as a single-plugin marketplace.
+Claude Code plugins, published from this repository as a marketplace.
 
-## Contents
-
-| Path | Purpose |
+| Plugin | What it does |
 | --- | --- |
-| `.claude-plugin/plugin.json` | Plugin manifest (name, version, description) |
-| `.claude-plugin/marketplace.json` | Marketplace entry so the repo can be installed directly |
-| `commands/matey.md` | `/matey` slash command: summarizes the current git repository |
+| [`matey`](#matey-plugin) | `/matey` command: summarizes the current git repository. |
+| [`motion3d`](plugins/motion3d/README.md) | Claude-only 3D video studio: Three.js scenes with shaders, UVs, lights, camera, layout and sculpting, plus titles, transitions, neural voiceover, and MP4 export. |
 
 ## Install
 
-From inside Claude Code:
+From inside Claude Code, add the marketplace once and then install either plugin:
 
 ```
 /plugin marketplace add viren-robot/Matey
 /plugin install matey@matey
+/plugin install motion3d@matey
 ```
 
-To try it from a local checkout without installing:
+To try a plugin from a local checkout without installing it:
 
 ```bash
-claude --plugin-dir /path/to/Matey
+claude --plugin-dir /path/to/Matey                 # matey
+claude --plugin-dir /path/to/Matey/plugins/motion3d  # motion3d
 ```
 
-## Usage
+## matey plugin
 
 ```
 /matey
@@ -35,10 +34,35 @@ claude --plugin-dir /path/to/Matey
 
 The optional argument is passed to the command as a focus hint.
 
-## Adding to the plugin
+Source: `commands/matey.md`, manifest in `.claude-plugin/plugin.json`.
+
+## motion3d plugin
+
+Scenes, a timeline, and narration are written as code and rendered to MP4 in headless Chromium. Full documentation, requirements, and examples are in [`plugins/motion3d/README.md`](plugins/motion3d/README.md).
+
+```bash
+cd plugins/motion3d
+npm install
+node tools/make.mjs examples/trailer/spec.json
+```
+
+## Repository layout
+
+| Path | Purpose |
+| --- | --- |
+| `.claude-plugin/marketplace.json` | Lists both plugins for `/plugin marketplace add`. |
+| `.claude-plugin/plugin.json`, `commands/` | The `matey` plugin at the repository root. |
+| `plugins/motion3d/` | The `motion3d` plugin. |
+| `LICENSE` | MIT license, covering the whole repository. |
+
+## Adding to a plugin
 
 - New slash command: add `commands/<name>.md` with a `description` frontmatter field.
 - New skill: add `skills/<name>/SKILL.md` with `name` and `description` frontmatter.
 - New hook: add `hooks/hooks.json`.
 
-Bump `version` in both `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` when you release a change.
+Bump `version` in the plugin's `plugin.json` and in `.claude-plugin/marketplace.json` when you release a change.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

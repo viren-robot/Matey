@@ -2,5 +2,6 @@
   "name": "matey",
   "version": "0.1.0",
   "description": "Starter Claude Code plugin for the Matey repo. Adds a /matey command that summarizes the current git repository.",
+  "license": "MIT",
   "keywords": ["git", "status", "starter"]
 }
