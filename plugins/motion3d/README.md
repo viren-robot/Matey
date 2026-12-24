@@ -44,6 +44,23 @@ As a plugin: `/plugin marketplace add viren-robot/Matey` then `/plugin install m
 
 ## Use
 
+After installing, make a video in this order:
+
+1. Ask Claude for the video (or run `/motion3d:make-3d-video <description>`). It writes `scene.mjs` and `spec.json` in a project folder.
+2. Render a silent draft and check a few frames:
+
+   ```bash
+   node tools/make.mjs projects/<name>/spec.json --no-audio
+   ```
+
+3. Render the final video with narration:
+
+   ```bash
+   node tools/make.mjs projects/<name>/spec.json
+   ```
+
+The output MP4 is written to the `output` path in the spec.
+
 From Claude Code, run `/motion3d:make-3d-video <description>`, or ask for a 3D video and the `motion3d-studio` skill will apply.
 
 By hand:
