@@ -78,7 +78,8 @@ export const engines = {
 
   async piper({ text, voice, options = {} }) {
     if (!(await which('piper'))) throw new Error('piper not found on PATH');
-    if (!voice || !existsSync(voice)) throw new Error('piper needs voice = path to a .onnx model');
+    voice = voice || process.env.MOTION3D_PIPER_MODEL;
+    if (!voice || !existsSync(voice)) throw new Error('piper needs a .onnx model: set MOTION3D_PIPER_MODEL or spec voice.voice');
     const dir = await mkdtemp(path.join(tmpdir(), 'm3d-piper-'));
     const out = path.join(dir, 'out.wav');
     const child = execFile('piper', ['--model', voice, '--output_file', out, ...(options.speaker ? ['--speaker', String(options.speaker)] : [])]);

@@ -124,6 +124,8 @@ Choose an engine per cue or set a default in `voice`. `auto` (the default) picks
 
 Synthesized clips are cached in `.cache/vo`. If an engine has no key or binary, `make.mjs` stops with the reason. Fall back to `file` cues or to `espeak` rather than skipping the narration silently.
 
+For the best local voice, install Piper and set `MOTION3D_PIPER_MODEL` to a `.onnx` voice (see README). The `auto` engine then uses it ahead of espeak-ng. Mixed audio is resampled to 48 kHz stereo and loudness-normalised to -16 LUFS.
+
 ## MP4 export
 
 `make.mjs` writes H.264 video (yuv420p, CRF 18 by default, `crf` in the spec to change it), AAC audio, and `+faststart` so the file plays while downloading. Output goes to `output` relative to the spec folder. Audio is mixed to the length of the video, and each clip starts at its cue time.

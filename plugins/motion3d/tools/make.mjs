@@ -155,7 +155,12 @@ clips.forEach((c, i) => {
 });
 if (clips.length) {
   const labels = clips.map((_, i) => `[a${i}]`).join('');
-  audioFilter.push(`${labels}amix=inputs=${clips.length}:normalize=0:duration=longest[aout]`);
+  // Mix, then clean up and level: remove rumble, and normalise loudness to a
+  // broadcast-friendly -16 LUFS so speech sits at a consistent volume.
+  audioFilter.push(
+    `${labels}amix=inputs=${clips.length}:normalize=0:duration=longest,` +
+    `highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=11[aout]`,
+  );
 }
 
 await mkdir(path.dirname(OUT), { recursive: true });
@@ -164,7 +169,7 @@ const ffArgs = [
   '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-',
   ...audioArgs,
 ];
-if (clips.length) ffArgs.push('-filter_complex', audioFilter.join(';'), '-map', '0:v', '-map', '[aout]', '-c:a', 'aac', '-b:a', '192k');
+if (clips.length) ffArgs.push('-filter_complex', audioFilter.join(';'), '-map', '0:v', '-map', '[aout]', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2');
 else ffArgs.push('-map', '0:v');
 // H.264 + AAC in MP4, moov atom at the front so it streams and previews everywhere.
 ffArgs.push(
