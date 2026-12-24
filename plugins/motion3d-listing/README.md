@@ -13,12 +13,9 @@ https://github.com/viren-robot/Matey/tree/main/plugins/motion3d
 
 ## Full install (to render videos)
 
-```bash
-git clone https://github.com/viren-robot/Matey.git
-cd Matey/plugins/motion3d
-npm install
-node tools/make.mjs examples/trailer/spec.json
-```
+The renderer is in the full plugin. Its install and render steps are in the README of the full plugin, linked below. Follow the steps there yourself:
+
+https://github.com/viren-robot/Matey/tree/main/plugins/motion3d
 
 Requirements for the full plugin: Node.js 20 or later, ffmpeg, and a Chromium browser for Playwright.  Narration uses a local engine.
 
