@@ -20,7 +20,7 @@ npm install
 node tools/make.mjs examples/trailer/spec.json
 ```
 
-Requirements for the full plugin: Node.js 20 or later, ffmpeg, and a Chromium browser for Playwright. Voiceover uses a local engine by default, and can use OpenAI or ElevenLabs when you set your own key.
+Requirements for the full plugin: Node.js 20 or later, ffmpeg, and a Chromium browser for Playwright.  Narration uses a local engine.
 
 ## Make a video after installing
 
@@ -39,13 +39,13 @@ Requirements for the full plugin: Node.js 20 or later, ffmpeg, and a Chromium br
    node tools/make.mjs path/to/spec.json
    ```
 
-For better narration, install Piper and set `MOTION3D_PIPER_MODEL` to a voice model. The full plugin's README has the commands. Cloud voices are optional and need your own key.
+For better narration, install Piper and set `MOTION3D_PIPER_MODEL` to a voice model. The full plugin's README has the commands.
 
 Examples are in `plugins/motion3d/examples` and `plugins/motion3d/projects` in the repository.
 
 ## Privacy
 
-See [PRIVACY.md](PRIVACY.md). The listing itself does not read or send any data. The full plugin's voice options are described there.
+See [PRIVACY.md](PRIVACY.md). The listing does not read, store, or send any data, and it does not run any programs.
 
 ## License
 

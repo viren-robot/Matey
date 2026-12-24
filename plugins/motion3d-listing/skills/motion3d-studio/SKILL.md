@@ -19,7 +19,7 @@ Use this skill to plan a 3D video. The renderer is in the full motion3d plugin, 
    - **Motion:** what changes over the shot's local time, and any sculpted or noise-driven deformation.
 4. Plan the timeline: shot order, the dip-to-colour transition between shots, and the export preset (16:9, 4K, 9:16, square, or a draft at 720p).
 5. Plan the overlays: title card at the start, lower thirds for captions, and an end card.
-6. Plan the voiceover as timed cues. Voice engines are local (Piper, espeak-ng, or macOS say) by default, or OpenAI and ElevenLabs when the user sets a key.
+6. Plan the voiceover as timed cues. Narration uses local voice engines (Piper, espeak-ng, or macOS say).
 
 ## Render it
 
