@@ -1,0 +1,22 @@
+{
+  "preset": "draft-720p",
+  "output": "out/whats-new.mp4",
+  "shots": [
+    { "scene": "../matey-intro/scene.mjs", "duration": 12 }
+  ],
+  "transition": { "type": "dip", "duration": 0.5, "color": "#000000" },
+  "titles": [
+    { "template": "title-card", "start": 0.3, "duration": 2.8, "text": "What's new in Matey", "sub": "Recent changes, from the repo history" },
+    { "template": "lower-third", "start": 3.4, "duration": 2.2, "text": "Matey command", "sub": "Reads .git directly, with no shell" },
+    { "template": "lower-third", "start": 5.8, "duration": 2.2, "text": "Neural narration", "sub": "Piper voices, mixed to broadcast level" },
+    { "template": "lower-third", "start": 8.2, "duration": 2.2, "text": "Directory listing", "sub": "Documentation-only motion3d, MIT licensed" },
+    { "template": "end-card", "start": 10.6, "duration": 1.2, "text": "Matey", "sub": "" }
+  ],
+  "voice": { "engine": "piper", "voice": "/tmp/claude-0/voice.onnx" },
+  "voiceover": [
+    { "start": 0.6, "text": "Here is what's new in Matey." },
+    { "start": 3.6, "text": "The Matey command now reads the git history directly, with no shell." },
+    { "start": 5.9, "text": "Narration now uses Piper neural voices, mixed to broadcast level." },
+    { "start": 8.3, "text": "The motion3d listing is documentation only, and it is MIT licensed." }
+  ]
+}
