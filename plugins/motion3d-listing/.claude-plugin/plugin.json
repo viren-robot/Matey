@@ -1,0 +1,24 @@
+{
+  "name": "motion3d",
+  "version": "0.3.0",
+  "description": "Guide for making 3D videos with Claude: scenes, shaders, camera, lights, titles, voiceover and MP4 export. Installs the workflow; the renderer runs from the full motion3d plugin in the Matey repository.",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "3d",
+    "three.js",
+    "shader",
+    "voiceover",
+    "render",
+    "timeline"
+  ],
+  "author": {
+    "name": "The Matey contributors"
+  },
+  "icon": ".claude-plugin/icon.png",
+  "homepage": "https://github.com/viren-robot/Matey/tree/main/plugins/motion3d",
+  "repository": "https://github.com/viren-robot/Matey",
+  "documentationUrl": "https://github.com/viren-robot/Matey/blob/main/plugins/motion3d/README.md",
+  "supportUrl": "https://github.com/viren-robot/Matey/issues",
+  "privacyPolicyUrl": "https://github.com/viren-robot/Matey/blob/main/plugins/motion3d/PRIVACY.md"
+}
