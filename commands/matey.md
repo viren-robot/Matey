@@ -1,6 +1,6 @@
 ---
 description: Summarize the current git repository (branch, working tree, recent commits)
-argument-hint: [optional focus, e.g. "changes" or "log"]
+argument-hint: "[optional focus, e.g. changes or log]"
 allowed-tools: Bash(git status:*), Bash(git log:*), Bash(git branch:*), Bash(git rev-parse:*)
 ---
 
