@@ -11,5 +11,9 @@
   "author": {
     "name": "The Matey contributors"
   },
-  "icon": ".claude-plugin/icon.png"
+  "icon": ".claude-plugin/icon.png",
+  "homepage": "https://github.com/viren-robot/Matey/tree/main/plugins/matey",
+  "repository": "https://github.com/viren-robot/Matey",
+  "documentationUrl": "https://github.com/viren-robot/Matey/blob/main/plugins/matey/README.md",
+  "supportUrl": "https://github.com/viren-robot/Matey/issues"
 }
