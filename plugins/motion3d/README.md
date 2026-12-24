@@ -1,0 +1,58 @@
+# motion3d
+
+A Claude-only 3D video studio, packaged as a Claude Code plugin.
+
+| Real tool | In motion3d |
+| --- | --- |
+| Blender (3D world) | Scene modules: Three.js with custom GLSL, UV textures, lights with shadows, camera keyframes, layout, and sculpting. |
+| Canva (design) | Title templates (`title-card`, `lower-third`, `end-card`) and export presets (16:9, 4K, 9:16, square). |
+| Premiere (edit) | A shot timeline with dip transitions, titled overlays, and a multi-track voiceover mix. |
+
+Frames are rendered deterministically in headless Chromium and encoded with ffmpeg.
+
+## Requirements
+
+- Node.js 20 or later
+- ffmpeg on PATH
+- Chromium for Playwright. Either run `npx playwright install chromium`, or point `MOTION3D_CHROMIUM` at an existing binary.
+- Optional, for voice: `OPENAI_API_KEY`, `ELEVENLABS_API_KEY`, `piper`, `espeak-ng`, or macOS `say`. Your own audio files also work.
+
+## Install
+
+```bash
+cd plugins/motion3d
+npm install
+```
+
+As a plugin: `/plugin marketplace add viren-robot/Matey` then `/plugin install motion3d@matey`.
+
+## Use
+
+From Claude Code, run `/motion3d:make-3d-video <description>`, or ask for a 3D video and the `motion3d-studio` skill will apply.
+
+By hand:
+
+```bash
+node tools/make.mjs examples/trailer/spec.json            # full render with voiceover
+node tools/make.mjs examples/trailer/spec.json --no-audio # silent draft
+```
+
+The `examples/` folder has two scenes and a three-shot trailer that uses titles, dip transitions, and voiceover.
+
+## Layout
+
+| Path | Purpose |
+| --- | --- |
+| `tools/make.mjs` | Renders a spec to MP4: serves the runtime, steps frames, mixes audio, and encodes. |
+| `tools/voices.mjs` | Voice engine registry (`openai`, `elevenlabs`, `piper`, `espeak`, `say`, `file`). |
+| `runtime/runner.html` | Timeline runner in the browser: shots, titles, dip overlay. |
+| `runtime/helpers.mjs` | Scene helpers: camera path, lights, UV textures, layout, materials, shaders, sculpting. |
+| `examples/` | Demo scene, product scene, and trailer spec. |
+| `skills/motion3d-studio/SKILL.md` | Instructions Claude follows when it builds a video. |
+| `commands/make-3d-video.md` | `/motion3d:make-3d-video`. |
+
+## Limits
+
+- Transitions are dips to a colour. Cross-dissolves between two live 3D scenes are not implemented yet.
+- Rendering uses software WebGL (SwiftShader) when no GPU is available. That is slower than hardware; the demo takes about 30 seconds for 8 seconds of 720p video.
+- No physics engine, GLTF loader, or video import yet. Add them as scene code or as `file` audio.

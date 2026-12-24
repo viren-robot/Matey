@@ -1,0 +1,16 @@
+{
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "duration": 8,
+  "scene": "scene.mjs",
+  "output": "out/demo.mp4",
+  "voice": {
+    "engine": "openai",
+    "voice": "alloy"
+  },
+  "voiceover": [
+    { "start": 0.5, "text": "Welcome to the shader demo." },
+    { "start": 4.0, "text": "The light moves around the sculpted sphere while the camera settles in." }
+  ]
+}

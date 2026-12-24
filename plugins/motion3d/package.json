@@ -1,0 +1,21 @@
+{
+  "name": "motion3d-tools",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Render scripted 3D scenes (shaders, UVs, lights, camera paths) to MP4 with voiceover.",
+  "type": "module",
+  "bin": {
+    "motion3d": "tools/make.mjs"
+  },
+  "scripts": {
+    "make": "node tools/make.mjs",
+    "demo": "node tools/make.mjs examples/demo/spec.json --no-audio"
+  },
+  "dependencies": {
+    "playwright": "1.63.0",
+    "three": "0.188.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

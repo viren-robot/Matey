@@ -1,0 +1,20 @@
+{
+  "preset": "draft-720p",
+  "output": "out/trailer.mp4",
+  "shots": [
+    { "scene": "../demo/scene.mjs", "duration": 5 },
+    { "scene": "../product/scene.mjs", "duration": 4 }
+  ],
+  "transition": { "type": "dip", "duration": 0.6, "color": "#000000" },
+  "titles": [
+    { "template": "title-card", "start": 0.3, "duration": 3.2, "text": "Matey Motion", "sub": "Scenes, shaders, light and camera" },
+    { "template": "lower-third", "start": 1.2, "duration": 3.0, "text": "Sculpted hero", "sub": "Noise deformation on a UV-striped shader" },
+    { "template": "lower-third", "start": 5.6, "duration": 2.6, "text": "Product turntable", "sub": "Glass, metal, and grid layout" },
+    { "template": "end-card", "start": 7.6, "duration": 1.4, "text": "Made with Claude", "sub": "" }
+  ],
+  "voice": { "engine": "openai", "voice": "alloy" },
+  "voiceover": [
+    { "start": 0.6, "text": "Welcome to the trailer." },
+    { "start": 5.8, "text": "Now a product turntable, lit from above." }
+  ]
+}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    html, body { margin: 0; background: #000; overflow: hidden; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; }
+    #stage { position: relative; }
+    canvas { display: block; }
+    /* Overlays: Canva-style title templates, drawn as DOM so screenshots capture them. */
+    .overlay { position: absolute; inset: 0; pointer-events: none; }
+    .title { position: absolute; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.45); }
+    .title h1 { margin: 0; font-weight: 800; letter-spacing: -0.01em; }
+    .title p { margin: .35em 0 0; font-weight: 500; opacity: .9; }
+    .tpl-title-card { inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .tpl-title-card h1 { font-size: 9vh; }
+    .tpl-title-card p { font-size: 3.4vh; }
+    .tpl-lower-third { left: 6%; bottom: 8%; border-left: .5vh solid #ffb36b; padding-left: 1.6vh; }
+    .tpl-lower-third h1 { font-size: 4.2vh; }
+    .tpl-lower-third p { font-size: 2.4vh; }
+    .tpl-end-card { inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: rgba(0,0,0,.35); }
+    .tpl-end-card h1 { font-size: 6vh; }
+    .tpl-end-card p { font-size: 2.6vh; }
+    #dip { position: absolute; inset: 0; background: #000; opacity: 0; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/__plugin/node_modules/three/build/three.module.js",
+      "three/addons/": "/__plugin/node_modules/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+<div id="stage">
+  <div id="overlay" class="overlay"></div>
+  <div id="dip"></div>
+</div>
+<script type="module">
+// Deterministic timeline runner. Playwright calls window.__frame(t) for each
+// output frame, then takes a screenshot. Nothing depends on wall-clock time.
+import * as THREE from 'three';
+import * as H from '/__plugin/runtime/helpers.mjs';
+
+const TEMPLATE_CLASS = { 'title-card': 'tpl-title-card', 'lower-third': 'tpl-lower-third', 'end-card': 'tpl-end-card' };
+
+try {
+  const job = await (await fetch('/__job.json')).json();
+  const { W, H: HEIGHT, shots, titles, transition } = job;
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(W, HEIGHT, false);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  document.getElementById('stage').prepend(renderer.domElement);
+  const stage = document.getElementById('stage');
+  stage.style.width = W + 'px';
+  stage.style.height = HEIGHT + 'px';
+
+  // Load every shot's scene module and set it up once. Shots are independent.
+  const compiled = [];
+  for (const shot of shots) {
+    const { default: setup } = await import(shot.scene);
+    const api = await setup({ THREE, H, spec: job.spec, shot, renderer, width: W, height: HEIGHT });
+    compiled.push({ ...shot, api });
+  }
+
+  // Overlay titles: build DOM once, toggle visibility per frame.
+  const overlay = document.getElementById('overlay');
+  const titleEls = titles.map((t) => {
+    const el = document.createElement('div');
+    el.className = `title ${TEMPLATE_CLASS[t.template] ?? TEMPLATE_CLASS['lower-third']}`;
+    el.style.display = 'none';
+    el.innerHTML = `<h1></h1><p></p>`;
+    el.querySelector('h1').textContent = t.text ?? '';
+    el.querySelector('p').textContent = t.sub ?? '';
+    overlay.appendChild(el);
+    return el;
+  });
+  const dip = document.getElementById('dip');
+  dip.style.background = transition?.color ?? '#000';
+
+  // Timeline bookkeeping: shot i spans [start_i, start_i + duration_i).
+  let acc = 0;
+  for (const s of compiled) { s.start = acc; acc += s.duration; }
+  const total = acc;
+
+  window.__frame = (t) => {
+    // Active shot and its local time.
+    let idx = compiled.length - 1;
+    for (let i = 0; i < compiled.length; i++) {
+      if (t < compiled[i].start + compiled[i].duration) { idx = i; break; }
+    }
+    const shot = compiled[idx];
+    const local = Math.min(Math.max(t - shot.start, 0), shot.duration);
+    shot.api.update(local, shot);
+    if (shot.api.render) shot.api.render(local);
+    else renderer.render(shot.api.scene, shot.api.camera);
+
+    // Dip to colour at shot boundaries (Premiere-style "dip to black").
+    const d = transition?.duration ?? 0;
+    let dipAmount = 0;
+    if (d > 0) {
+      for (const s of compiled) {
+        const edgeA = s.start, edgeB = s.start + s.duration;
+        const dist = Math.min(Math.abs(t - edgeA), Math.abs(t - edgeB));
+        if (dist < d / 2 && (edgeA > 0 || edgeB < total)) {
+          dipAmount = Math.max(dipAmount, 1 - dist / (d / 2));
+        }
+      }
+    }
+    dip.style.opacity = String(dipAmount);
+
+    // Title overlays with fade in/out.
+    titles.forEach((t0, i) => {
+      const el = titleEls[i];
+      const inside = t >= t0.start && t < t0.start + t0.duration;
+      if (!inside) { el.style.display = 'none'; return; }
+      const fade = Math.min(1, (t - t0.start) / 0.4, (t0.start + t0.duration - t) / 0.4);
+      el.style.display = ''; // let the template class decide (flex for cards, block for lower thirds)
+      el.style.opacity = String(Math.max(0, Math.min(1, fade)));
+    });
+  };
+  window.__total = total;
+  window.__ready = true;
+} catch (err) {
+  window.__error = String((err && err.stack) || err);
+}
+</script>
+</body>
+</html>
